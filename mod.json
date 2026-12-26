@@ -1,0 +1,11 @@
+{
+    "geode": "v6.0.0",
+    "gd": {
+        "android": "2.2091"
+    },
+    "id": "user.gd-noclip",
+    "name": "NoClip Toggle",
+    "version": "v1.0.0",
+    "developer": "user",
+    "description": "Toggleable noclip with pause menu button."
+}
