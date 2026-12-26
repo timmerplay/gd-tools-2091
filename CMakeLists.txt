@@ -3,6 +3,9 @@ project(gd-noclip)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_library(gd-noclip MODULE src/main.cpp)
+find_package(Geode CONFIG REQUIRED)
 
-target_link_libraries(gd-noclip Geode::Geode)
+geode_mod(gd-noclip
+    SOURCES
+        src/main.cpp
+)
