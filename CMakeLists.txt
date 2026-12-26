@@ -1,11 +1,16 @@
 cmake_minimum_required(VERSION 3.21)
-project(gd-noclip)
-
 set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Geode CONFIG REQUIRED)
+project(gd-noclip VERSION 1.0.0)
 
-geode_mod(gd-noclip
-    SOURCES
-        src/main.cpp
-)
+if (NOT DEFINED ENV{GEODE_SDK})
+    message(FATAL_ERROR "Unable to find Geode SDK! Please define GEODE_SDK environment variable to point to Geode")
+else()
+    message(STATUS "Found Geode: $ENV{GEODE_SDK}")
+endif()
+
+add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
+
+add_library(gd-noclip MODULE src/main.cpp)
+target_link_libraries(gd-noclip Geode::Geode)
